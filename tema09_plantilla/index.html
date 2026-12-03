@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Cambia [Tu nombre] por tu nombre -->
+  <title>Laboratorio de eventos · [Tu nombre]</title>
+
+  <!-- CSS de Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Iconos de Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Tu JavaScript. Con defer, espera a que se lea todo el HTML antes de ejecutarse: no lo quites -->
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <!--
+    PLANTILLA DE LA TAREA 9
+    · El HTML ya está hecho: una card por ejercicio. Tu trabajo está en js/app.js.
+    · No cambies los id que usa el JavaScript (#registro1, #teclas, #exterior, #ideas, #comprobador, #formPrefs...)
+      ni el onclick del primer botón. Si quieres mejorar el aspecto con Bootstrap, adelante, pero manteniéndolos.
+    · Todo lo que va entre [corchetes] es un hueco: sustitúyelo por lo tuyo.
+  -->
+
+  <!-- NAVBAR con tu nombre -->
+  <nav class="navbar bg-primary" data-bs-theme="dark">
+    <div class="container">
+      <span class="navbar-brand"><i class="bi bi-person-circle"></i> [Tu nombre y apellidos]</span>
+      <span class="navbar-text">Tarea 9 · DWEC</span>
+    </div>
+  </nav>
+
+  <!-- CABECERA -->
+  <header class="bg-body-tertiary border-bottom py-4 mb-4">
+    <div class="container">
+      <h1 class="h2 mb-1">Laboratorio de eventos</h1>
+      <p class="lead mb-0 text-body-secondary">Formas de enganchar un evento, teclado, captura y burbujeo, delegación, expresiones regulares y cookies.</p>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <div class="row g-4">
+
+      <!-- EJERCICIO 1 -->
+      <div class="col-12 col-lg-6">
+        <section id="ej1" class="card h-100 shadow-sm">
+          <div class="card-header d-flex align-items-center gap-2">
+            <span class="badge text-bg-primary">1</span> Tres formas de enganchar un evento
+          </div>
+          <div class="card-body">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <!-- forma 1: el atributo onclick en el HTML (para reconocerla; no la usamos) -->
+              <button type="button" id="btnAtributo" class="btn btn-outline-secondary btn-sm" onclick="formaAtributo()">Atributo onclick</button>
+              <button type="button" id="btnPropiedad" class="btn btn-outline-primary btn-sm">Propiedad .onclick</button>
+              <button type="button" id="btnListener" class="btn btn-primary btn-sm">addEventListener</button>
+              <button type="button" id="btnUnaVez" class="btn btn-success btn-sm"><i class="bi bi-1-circle"></i> Solo una vez</button>
+            </div>
+            <ol id="registro1" class="list-group list-group-numbered small mb-2"></ol>
+            <button type="button" id="limpiar1" class="btn btn-link btn-sm px-0">Limpiar el registro</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- EJERCICIO 2 -->
+      <div class="col-12 col-lg-6">
+        <section id="ej2" class="card h-100 shadow-sm">
+          <div class="card-header d-flex align-items-center gap-2">
+            <span class="badge text-bg-primary">2</span> Teclado
+            <span class="ms-auto small text-body-secondary"><kbd>Esc</kbd> limpia los registros</span>
+          </div>
+          <div class="card-body">
+            <label for="teclas" class="form-label small">Pulsa teclas aquí (prueba con Mayús, Ctrl y Alt)</label>
+            <input type="text" id="teclas" class="form-control mb-2" autocomplete="off" placeholder="Escribe algo…">
+            <div class="d-flex flex-wrap align-items-center gap-2 small mb-3">
+              <span>e.key:</span> <span id="tecla" class="badge text-bg-primary fs-6">–</span>
+              <span class="ms-2">e.code:</span> <span id="codigo" class="badge text-bg-secondary fs-6">–</span>
+              <span id="mayus" class="badge text-bg-light border ms-2">Mayús</span>
+              <span id="ctrl" class="badge text-bg-light border">Ctrl</span>
+              <span id="alt" class="badge text-bg-light border">Alt</span>
+            </div>
+            <label for="soloCifras" class="form-label small">Código postal: solo deja escribir cifras</label>
+            <input type="text" id="soloCifras" class="form-control" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="18220">
+            <div id="aviso2" class="form-text text-danger"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- EJERCICIO 3 -->
+      <div class="col-12 col-lg-6">
+        <section id="ej3" class="card h-100 shadow-sm">
+          <div class="card-header d-flex align-items-center gap-2">
+            <span class="badge text-bg-primary">3</span> Captura y burbujeo
+          </div>
+          <div class="card-body">
+            <div class="d-flex flex-wrap gap-3 mb-2">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="verCaptura">
+                <label class="form-check-label small" for="verCaptura">Escuchar también en la captura</label>
+              </div>
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="pararEnMedio">
+                <label class="form-check-label small" for="pararEnMedio">Parar en «medio» (stopPropagation)</label>
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-12 col-sm-6">
+                <!-- pe-none: los rótulos no reciben el clic, así el target siempre es una caja -->
+                <div id="exterior" class="border border-2 border-primary rounded p-2 bg-primary-subtle">
+                  <span class="small fw-semibold pe-none">exterior</span>
+                  <div id="medio" class="border border-2 border-success rounded p-2 mt-1 bg-success-subtle">
+                    <span class="small fw-semibold pe-none">medio</span>
+                    <div id="interior" class="border border-2 border-danger rounded p-3 mt-1 bg-danger-subtle">
+                      <span class="small fw-semibold pe-none">interior</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6">
+                <p class="small text-body-secondary mb-1">Pulsa en una caja:</p>
+                <ol id="registro3" class="small ps-3 mb-0"></ol>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- EJERCICIO 4 -->
+      <div class="col-12 col-lg-6">
+        <section id="ej4" class="card h-100 shadow-sm">
+          <div class="card-header d-flex align-items-center gap-2">
+            <span class="badge text-bg-primary">4</span> Delegación: lista de ideas
+            <span class="ms-auto small">Hechas: <span id="totalIdeas" class="badge text-bg-secondary">0 de 2</span></span>
+          </div>
+          <div class="card-body">
+            <form id="formIdea" class="mb-3" novalidate>
+              <div class="input-group has-validation">
+                <input type="text" id="idea" class="form-control" maxlength="60" autocomplete="off" placeholder="Por ejemplo, repasar el burbujeo">
+                <button type="submit" class="btn btn-success"><i class="bi bi-plus-lg"></i> Añadir</button>
+                <div class="invalid-feedback">Escribe una idea antes de añadirla.</div>
+              </div>
+            </form>
+            <!-- un solo manejador en la lista: sirve para estas ideas y para las que se añadan -->
+            <ul id="ideas" class="list-group">
+              <li class="list-group-item d-flex align-items-center gap-2">
+                <span class="flex-grow-1">Repasar los apuntes del tema 9</span>
+                <button type="button" class="btn-close" aria-label="Borrar"></button>
+              </li>
+              <li class="list-group-item d-flex align-items-center gap-2">
+                <span class="flex-grow-1">Probar la expresión del DNI en regex101</span>
+                <button type="button" class="btn-close" aria-label="Borrar"></button>
+              </li>
+            </ul>
+            <p class="form-text mb-0">Pulsa una idea para tacharla; la × la borra.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- EJERCICIO 5 -->
+      <div class="col-12">
+        <section id="ej5" class="card shadow-sm">
+          <div class="card-header d-flex align-items-center gap-2">
+            <span class="badge text-bg-primary">5</span> Comprobador con expresiones regulares
+          </div>
+          <div class="card-body">
+            <div class="row g-4">
+              <div class="col-12 col-lg-7">
+                <form id="comprobador" novalidate>
+                  <div class="row g-2">
+                    <div class="col-12 col-sm-6">
+                      <label for="dni" class="form-label small mb-1">DNI</label>
+                      <input type="text" id="dni" class="form-control" autocomplete="off" placeholder="12345678Z">
+                      <div class="valid-feedback">Correcto.</div>
+                      <div class="invalid-feedback">Ocho cifras y una letra.</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                      <label for="cp" class="form-label small mb-1">Código postal</label>
+                      <input type="text" id="cp" class="form-control" autocomplete="off" placeholder="18220">
+                      <div class="valid-feedback">Correcto.</div>
+                      <div class="invalid-feedback">Cinco cifras, de 01000 a 52999.</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                      <label for="telefono" class="form-label small mb-1">Teléfono</label>
+                      <input type="text" id="telefono" class="form-control" autocomplete="off" placeholder="612345678">
+                      <div class="valid-feedback">Correcto.</div>
+                      <div class="invalid-feedback">Nueve cifras, empezando por 6, 7, 8 o 9.</div>
+                    </div>
+                    <div class="col-12 col-sm-6">
+                      <label for="matricula" class="form-label small mb-1">Matrícula</label>
+                      <input type="text" id="matricula" class="form-control" autocomplete="off" placeholder="1234 BCD">
+                      <div class="valid-feedback">Correcto.</div>
+                      <div class="invalid-feedback">Cuatro cifras y tres consonantes (sin vocales, Ñ ni Q).</div>
+                    </div>
+                    <div class="col-12">
+                      <label for="correo" class="form-label small mb-1">Correo electrónico</label>
+                      <input type="text" id="correo" class="form-control" autocomplete="off" placeholder="nombre@dominio.es">
+                      <div class="valid-feedback">Correcto.</div>
+                      <div class="invalid-feedback">Algo como nombre@dominio.es.</div>
+                    </div>
+                  </div>
+                </form>
+                <p class="small mt-2 mb-0">Expresión usada: <code id="patron">escribe en un campo</code></p>
+              </div>
+              <div class="col-12 col-lg-5">
+                <label for="texto5" class="form-label small mb-1">Texto con teléfonos</label>
+                <textarea id="texto5" class="form-control mb-2" rows="4">Llama a Lucía al 612345678 o a la oficina al 958123456. El pedido 2026 llega el lunes; si no, escribe al 711222333.</textarea>
+                <button type="button" id="ocultar" class="btn btn-primary btn-sm"><i class="bi bi-eye-slash"></i> Ocultar teléfonos</button>
+                <p id="resultado5" class="border rounded bg-body-tertiary small p-2 mt-2 mb-1">Aquí aparecerá el texto sin teléfonos.</p>
+                <p id="aviso5" class="small text-body-secondary mb-0"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- EJERCICIO 6 -->
+      <div class="col-12">
+        <section id="ej6" class="card shadow-sm">
+          <div class="card-header d-flex align-items-center gap-2">
+            <span class="badge text-bg-primary">6</span> Preferencias en cookies
+            <span class="ms-auto small text-body-secondary">Ábrela con Live Server: con file:// no hay cookies</span>
+          </div>
+          <div class="card-body">
+            <form id="formPrefs" novalidate>
+              <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-5">
+                  <label for="nombre6" class="form-label small mb-1">Tu nombre</label>
+                  <input type="text" id="nombre6" class="form-control" maxlength="40" autocomplete="off" placeholder="Por ejemplo, Lucía Martín">
+                  <div class="invalid-feedback">Escribe tu nombre para guardarlo.</div>
+                </div>
+                <div class="col-12 col-md-3">
+                  <span class="form-label small d-block mb-1">Tema</span>
+                  <div class="btn-group w-100" role="group" aria-label="Tema">
+                    <input type="radio" class="btn-check" name="tema" id="temaClaro" value="claro" checked>
+                    <label class="btn btn-outline-primary" for="temaClaro"><i class="bi bi-sun"></i> Claro</label>
+                    <input type="radio" class="btn-check" name="tema" id="temaOscuro" value="oscuro">
+                    <label class="btn btn-outline-primary" for="temaOscuro"><i class="bi bi-moon-stars"></i> Oscuro</label>
+                  </div>
+                </div>
+                <div class="col-12 col-md-4 d-flex gap-2">
+                  <button type="submit" class="btn btn-success flex-grow-1"><i class="bi bi-floppy"></i> Guardar</button>
+                  <button type="button" id="borrarPrefs" class="btn btn-outline-danger flex-grow-1"><i class="bi bi-trash"></i> Borrar cookies</button>
+                </div>
+              </div>
+            </form>
+            <p id="saludo" class="fs-5 mt-3 mb-1"></p>
+            <p class="small mb-0">Lo que hay en <code>document.cookie</code>: <code id="verCookies"></code></p>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>
