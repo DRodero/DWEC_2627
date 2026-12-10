@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Cambia los huecos por tu nombre: «Cafetería de Lucía · Lucía Martín Pérez» -->
+  <title>Cafetería de [Tu nombre] · [Tu nombre y apellidos]</title>
+
+  <!-- CSS de Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Iconos de Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Tu JavaScript. TODO (ejercicio 1): cámbialo por un módulo, type="module", y quita defer -->
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <!--
+    PLANTILLA DE LA TAREA 10
+    · El HTML ya está hecho: solo añades tu bebida especial y tu extra a la carta (ejercicio 2).
+    · Tu trabajo está en js/, donde pone TODO: app.js, bebidas.js, pedido.js y vista.js.
+    · No cambies los id ni los name y value de la carta: el JavaScript los usa
+      (#carta, bebida, extra, #lineas, #contador, #total, #vaciar, #firma, #registro).
+    · Ábrela con Live Server: con doble clic (file://) los módulos no cargan.
+    · Todo lo que va entre [corchetes] es un hueco: sustitúyelo por lo tuyo.
+  -->
+
+  <!-- NAVBAR con tu nombre -->
+  <nav class="navbar bg-primary" data-bs-theme="dark">
+    <div class="container">
+      <span class="navbar-brand"><i class="bi bi-person-circle"></i> [Tu nombre y apellidos]</span>
+      <span class="navbar-text">Tarea 10 · DWEC</span>
+    </div>
+  </nav>
+
+  <!-- CABECERA -->
+  <header class="bg-body-tertiary border-bottom py-4 mb-4">
+    <div class="container">
+      <h1 class="h2 mb-1"><i class="bi bi-cup-hot"></i> Cafetería de [Tu nombre]</h1>
+      <p class="lead mb-0 text-body-secondary">Una carta, un pedido y cuatro módulos: Factoría, Decorador, Singleton y Observador, organizados como MVC.</p>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <div class="row g-4">
+
+      <!-- LA CARTA: el formulario que usa el controlador (app.js) -->
+      <div class="col-12 col-lg-5">
+        <section class="card h-100 shadow-sm">
+          <div class="card-header"><i class="bi bi-journal-text"></i> Carta</div>
+          <div class="card-body">
+            <form id="carta" novalidate>
+              <fieldset class="mb-3">
+                <legend class="fs-6 fw-semibold">Bebida</legend>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="bebida" id="bebidaCafe" value="cafe" checked>
+                  <label class="form-check-label" for="bebidaCafe">Café · 1,20 €</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="bebida" id="bebidaTe" value="te">
+                  <label class="form-check-label" for="bebidaTe">Té · 1,00 €</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="bebida" id="bebidaChocolate" value="chocolate">
+                  <label class="form-check-label" for="bebidaChocolate">Chocolate · 1,50 €</label>
+                </div>
+                <!-- TODO (ejercicio 2): copia el bloque del chocolate y conviértelo en tu bebida especial:
+                     id="bebidaEspecial", value="especial" (el mismo texto que el case de crearBebida),
+                     el for del label igual que el id y el texto «Especial [tu nombre] · [su precio] €». -->
+              </fieldset>
+              <fieldset class="mb-3">
+                <legend class="fs-6 fw-semibold">Extras</legend>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="extra" id="extraLeche" value="leche">
+                  <label class="form-check-label" for="extraLeche">Leche · +0,20 €</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="extra" id="extraAzucar" value="azucar">
+                  <label class="form-check-label" for="extraAzucar">Azúcar · +0,10 €</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="extra" id="extraNata" value="nata">
+                  <label class="form-check-label" for="extraNata">Nata · +0,40 €</label>
+                </div>
+                <!-- TODO (ejercicio 2): copia el bloque de la nata y conviértelo en tu extra:
+                     id="extra[TuExtra]", value con el nombre que le das en DECORADORES y el texto «[Tu extra] · +[su precio] €». -->
+              </fieldset>
+              <button type="submit" class="btn btn-success w-100"><i class="bi bi-plus-lg"></i> Añadir al pedido</button>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <!-- EL PEDIDO: lo pinta vista.js cada vez que el pedido avisa -->
+        <section class="card shadow-sm mb-4">
+          <div class="card-header d-flex align-items-center gap-2">
+            <i class="bi bi-receipt"></i> Pedido
+            <span id="contador" class="badge text-bg-primary ms-auto">0 bebidas</span>
+          </div>
+          <ul id="lineas" class="list-group list-group-flush"></ul>
+          <div class="card-footer d-flex align-items-center gap-2">
+            <span class="fw-semibold">Total: <span id="total">0,00 €</span></span>
+            <button type="button" id="vaciar" class="btn btn-outline-danger btn-sm ms-auto"><i class="bi bi-trash"></i> Vaciar</button>
+          </div>
+          <!-- Aquí escribirá su firma tu observador firmar() de vista.js (ejercicio 3) -->
+          <div id="firma" class="card-body py-2 border-top small text-body-secondary"></div>
+        </section>
+
+        <!-- EL REGISTRO: otro observador del pedido -->
+        <section class="card shadow-sm">
+          <div class="card-header"><i class="bi bi-bell"></i> Registro de avisos</div>
+          <div class="card-body">
+            <ul id="registro" class="list-unstyled small mb-0"></ul>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>
