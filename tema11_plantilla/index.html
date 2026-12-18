@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tablón de avisos · jQuery · [Tu nombre y apellidos]</title>
+
+  <!-- CSS de Bootstrap e iconos -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- jQuery 3.8.0, la última de la 3, desde el CDN oficial: siempre ANTES que tu código -->
+  <script src="https://code.jquery.com/jquery-3.8.0.min.js" defer></script>
+  <!-- Los datos (los mismos que en vanilla.html) y tu código con jQuery -->
+  <script src="js/datos.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- NAVBAR con mi nombre -->
+  <nav class="navbar bg-primary" data-bs-theme="dark">
+    <div class="container">
+      <span class="navbar-brand"><i class="bi bi-person-circle"></i> [Tu nombre y apellidos]</span>
+      <span class="navbar-text">Tarea 11 · DWEC</span>
+    </div>
+  </nav>
+
+  <!-- CABECERA -->
+  <header class="bg-body-tertiary border-bottom py-4 mb-4">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div>
+        <h1 class="h2 mb-1"><i class="bi bi-megaphone"></i> Tablón de 2.º DAW</h1>
+        <p class="lead mb-0 text-body-secondary">Versión con jQuery: lo mismo, con menos código.</p>
+      </div>
+      <a class="btn btn-outline-primary" href="vanilla.html">Ver la versión con JavaScript</a>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <div class="row g-4">
+
+      <!-- AVISOS: la lista la pinta el JavaScript con los datos de js/datos.js -->
+      <div class="col-12 col-lg-7">
+        <section class="card shadow-sm">
+          <div class="card-header d-flex flex-wrap align-items-center gap-2">
+            <span class="me-auto"><i class="bi bi-pin-angle"></i> Avisos <span id="total" class="badge text-bg-secondary">0</span></span>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Tamaño del texto">
+              <button type="button" class="btn btn-outline-secondary tamano" data-clase="small">A-</button>
+              <button type="button" class="btn btn-outline-secondary tamano active" data-clase="">A</button>
+              <button type="button" class="btn btn-outline-secondary tamano" data-clase="fs-5">A+</button>
+            </div>
+            <button type="button" id="marcarLeidos" class="btn btn-sm btn-outline-primary"><i class="bi bi-check2-all"></i> Marcar todo como leído</button>
+          </div>
+          <div class="card-body">
+            <input type="search" id="buscar" class="form-control mb-3" placeholder="Buscar en los avisos…" aria-label="Buscar en los avisos">
+            <div id="lista"></div>
+            <p id="sinAvisos" class="alert alert-info mb-0 d-none">No hay avisos.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-12 col-lg-5">
+        <!-- NUEVO AVISO: el botón abre y cierra el panel del formulario -->
+        <section class="card shadow-sm mb-4">
+          <div class="card-header d-flex align-items-center">
+            <span class="me-auto"><i class="bi bi-plus-circle"></i> Nuevo aviso</span>
+            <button type="button" id="abrirNuevo" class="btn btn-sm btn-primary">Escribir un aviso</button>
+          </div>
+          <!-- jQuery muestra y oculta cambiando el display: este panel empieza oculto con style, no con d-none
+               (d-none lleva !important y slideDown() no podría con él) -->
+          <div id="panelNuevo" class="card-body" style="display: none">
+            <form id="formAviso" novalidate>
+              <div class="mb-3">
+                <label for="tituloAviso" class="form-label">Título *</label>
+                <input type="text" id="tituloAviso" class="form-control" maxlength="80" required>
+                <div class="invalid-feedback">Escribe el título del aviso.</div>
+              </div>
+              <div class="mb-3">
+                <label for="categoriaAviso" class="form-label">Categoría</label>
+                <select id="categoriaAviso" class="form-select">
+                  <option>Clase</option>
+                  <option>Examen</option>
+                  <option>Excursión</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="textoAviso" class="form-label">Texto</label>
+                <textarea id="textoAviso" class="form-control" rows="2" maxlength="200"></textarea>
+              </div>
+              <button type="submit" class="btn btn-success"><i class="bi bi-send"></i> Publicar</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- PREGUNTAS FRECUENTES: al pulsar una pregunta se abre su respuesta y se cierran las demás -->
+        <section class="card shadow-sm">
+          <div class="card-header"><i class="bi bi-question-circle"></i> Preguntas frecuentes</div>
+          <!-- Las respuestas empiezan ocultas con style="display: none", por lo mismo que el panel -->
+          <div id="faq" class="list-group list-group-flush">
+            <div class="list-group-item">
+              <button type="button" class="pregunta btn btn-link text-start text-decoration-none p-0 w-100" aria-expanded="false">
+                <span class="signo font-monospace">+</span> ¿Dónde se entregan las tareas?
+              </button>
+              <div class="respuesta pt-2 text-body-secondary" style="display: none">En la carpeta temaNN de tu repositorio de GitHub. En el campus solo pegas la URL de la carpeta.</div>
+            </div>
+            <div class="list-group-item">
+              <button type="button" class="pregunta btn btn-link text-start text-decoration-none p-0 w-100" aria-expanded="false">
+                <span class="signo font-monospace">+</span> ¿Puedo usar IA?
+              </button>
+              <div class="respuesta pt-2 text-body-secondary" style="display: none">Como apoyo, sí, y declarándola en el README: qué herramienta, para qué y qué hiciste después.</div>
+            </div>
+            <div class="list-group-item">
+              <button type="button" class="pregunta btn btn-link text-start text-decoration-none p-0 w-100" aria-expanded="false">
+                <span class="signo font-monospace">+</span> ¿Cuánto vale la defensa?
+              </button>
+              <div class="respuesta pt-2 text-body-secondary" style="display: none">La mitad de la nota: hasta 5 puntos, con Vigía y sin internet.</div>
+            </div>
+            <div class="list-group-item">
+              <button type="button" class="pregunta btn btn-link text-start text-decoration-none p-0 w-100" aria-expanded="false">
+                <span class="signo font-monospace">+</span> ¿Qué navegador uso?
+              </button>
+              <div class="respuesta pt-2 text-body-secondary" style="display: none">Chrome o Firefox, con la consola (F12) abierta mientras programas.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- PIE -->
+  <footer class="border-top py-3 text-center text-body-secondary small">[Tu nombre y apellidos] · DWEC 2026-27</footer>
+
+</body>
+</html>
